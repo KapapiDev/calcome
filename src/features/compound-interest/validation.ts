@@ -166,3 +166,33 @@ export function validateCompoundInterestForm(
     },
   };
 }
+
+export function validateCompoundByCountForm(
+  values: { principal: string; ratePercent: string; count: string },
+  locale: CompoundLocale = "ko",
+): {
+  data?: { principal: string; ratePercent: string; count: number };
+  errors: Partial<Record<"principal" | "ratePercent" | "count", string>>;
+} {
+  const messages = getCompoundDictionary(locale).byCount.errors;
+  const errors: Partial<Record<"principal" | "ratePercent" | "count", string>> =
+    {};
+  const principal = parseNumber(values.principal, MONEY_PATTERN).decimal;
+  const rate = parseNumber(values.ratePercent, DECIMAL_PATTERN).decimal;
+  const count = parseNumber(values.count, /^\d+$/).decimal;
+
+  if (!principal || principal.lt(1) || principal.gt("100000000000"))
+    errors.principal = messages.principal;
+  if (!rate || rate.gt(100)) errors.ratePercent = messages.ratePercent;
+  if (!count || count.lt(1) || count.gt(1000)) errors.count = messages.count;
+  if (Object.keys(errors).length > 0) return { errors };
+
+  return {
+    errors,
+    data: {
+      principal: principal!.toString(),
+      ratePercent: rate!.toString(),
+      count: count!.toNumber(),
+    },
+  };
+}

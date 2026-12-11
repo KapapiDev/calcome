@@ -415,8 +415,11 @@ function inferResultLocale(metrics: readonly { label: string }[]): "ko" | "en" {
 
 export function PrimaryResults({
   metrics,
+  children,
 }: {
   metrics: readonly { label: string; value: ReactNode; featured?: boolean }[];
+  /** Shown right under the result numbers, above the reading guide and actions. */
+  children?: ReactNode;
 }) {
   const resultsRef = useRef<HTMLDListElement>(null);
   const [actionStatus, setActionStatus] = useState("");
@@ -530,6 +533,8 @@ export function PrimaryResults({
           </div>
         ))}
       </dl>
+
+      {children}
 
       <CalculatorResultContext metrics={metrics} />
 

@@ -3,6 +3,7 @@
 import {
   type ChangeEvent,
   type FormEvent,
+  type ReactNode,
   useEffect,
   useRef,
   useState,
@@ -130,8 +131,10 @@ function NumberField({
 
 export function CompoundInterestCalculator({
   locale = "ko",
+  modeSwitch,
 }: {
   locale?: CompoundLocale;
+  modeSwitch?: ReactNode;
 }) {
   const { currency } = useDisplayCurrency(locale);
   const copy = getCompoundDictionary(locale).calculator;
@@ -248,13 +251,19 @@ export function CompoundInterestCalculator({
           className={`${compactCalculatorSettingsClass} min-w-0`}
         >
           <div className="mb-5">
-            <h2
-              id="calculator-title"
-              className="flex items-center gap-2 text-lg font-semibold"
-            >
-              <Calculator className="size-5 text-primary" aria-hidden="true" />
-              {copy.inputTitle}
-            </h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2
+                id="calculator-title"
+                className="flex items-center gap-2 text-lg font-semibold"
+              >
+                <Calculator
+                  className="size-5 text-primary"
+                  aria-hidden="true"
+                />
+                {copy.inputTitle}
+              </h2>
+              {modeSwitch}
+            </div>
             <p className="mt-3 text-xs leading-5 text-muted-foreground">
               {copy.inputDescription}
             </p>
@@ -513,101 +522,109 @@ export function CompoundInterestCalculator({
                   ),
                 },
               ]}
-            />
+            >
+              <div className="mt-3 space-y-3">
+                <CompoundGrowthChart
+                  records={result?.yearlyData}
+                  animationKey={chartAnimationKey}
+                  locale={locale}
+                  currency={currency}
+                />
+                <details
+                  open={result ? yearlyDetailsOpen : true}
+                  onToggle={(event) => {
+                    if (result) setYearlyDetailsOpen(event.currentTarget.open);
+                  }}
+                  className="rounded-xl border bg-card p-4 shadow-sm"
+                >
+                  <summary
+                    aria-disabled={!result}
+                    onClick={(event) => {
+                      if (!result) event.preventDefault();
+                    }}
+                    className="cursor-pointer text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {copy.details}
+                  </summary>
+                  {result ? (
+                    <>
+                      <div className="mt-4 overflow-x-auto rounded-lg border">
+                        <table className="w-full min-w-[640px] border-collapse text-right text-sm tabular-nums">
+                          <caption className="sr-only">
+                            {copy.tableCaption}
+                          </caption>
+                          <thead className="bg-muted/70">
+                            <tr>
+                              {copy.tableHeadings.map((heading) => (
+                                <th
+                                  key={heading}
+                                  scope="col"
+                                  className="whitespace-nowrap border-b px-3 py-3 font-medium"
+                                >
+                                  {heading}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {result.yearlyData.map((record) => (
+                              <tr
+                                key={record.year}
+                                className="border-b last:border-0"
+                              >
+                                <th
+                                  scope="row"
+                                  className="px-3 py-3 font-medium"
+                                >
+                                  {record.year}
+                                  {copy.yearSuffix}
+                                </th>
+                                <td className="px-3 py-3">
+                                  {formatCompoundCurrency(
+                                    record.netBalance,
+                                    locale,
+                                    currency,
+                                  )}
+                                </td>
+                                <td className="px-3 py-3">
+                                  {formatCompoundCurrency(
+                                    record.contributions,
+                                    locale,
+                                    currency,
+                                  )}
+                                </td>
+                                <td className="px-3 py-3">
+                                  {formatCompoundCurrency(
+                                    record.interest,
+                                    locale,
+                                    currency,
+                                  )}
+                                </td>
+                                <td className="px-3 py-3">
+                                  {formatCompoundCurrency(
+                                    record.cumulativePrincipal,
+                                    locale,
+                                    currency,
+                                  )}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </>
+                  ) : (
+                    <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                      {copy.emptyDetails}
+                    </p>
+                  )}
+                </details>
+              </div>
+            </PrimaryResults>
             <p className="sr-only" aria-live="polite" aria-atomic="true">
               {announcement}
             </p>
           </section>
-          <CompoundGrowthChart
-            records={result?.yearlyData}
-            animationKey={chartAnimationKey}
-            locale={locale}
-            currency={currency}
-          />
-          <details
-            open={result ? yearlyDetailsOpen : true}
-            onToggle={(event) => {
-              if (result) setYearlyDetailsOpen(event.currentTarget.open);
-            }}
-            className="rounded-xl border bg-card p-4 shadow-sm"
-          >
-            <summary
-              aria-disabled={!result}
-              onClick={(event) => {
-                if (!result) event.preventDefault();
-              }}
-              className="cursor-pointer text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {copy.details}
-            </summary>
-            {result ? (
-              <>
-                <div className="mt-4 overflow-x-auto rounded-lg border">
-                  <table className="w-full min-w-[640px] border-collapse text-right text-sm tabular-nums">
-                    <caption className="sr-only">{copy.tableCaption}</caption>
-                    <thead className="bg-muted/70">
-                      <tr>
-                        {copy.tableHeadings.map((heading) => (
-                          <th
-                            key={heading}
-                            scope="col"
-                            className="whitespace-nowrap border-b px-3 py-3 font-medium"
-                          >
-                            {heading}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {result.yearlyData.map((record) => (
-                        <tr
-                          key={record.year}
-                          className="border-b last:border-0"
-                        >
-                          <th scope="row" className="px-3 py-3 font-medium">
-                            {record.year}
-                            {copy.yearSuffix}
-                          </th>
-                          <td className="px-3 py-3">
-                            {formatCompoundCurrency(
-                              record.netBalance,
-                              locale,
-                              currency,
-                            )}
-                          </td>
-                          <td className="px-3 py-3">
-                            {formatCompoundCurrency(
-                              record.contributions,
-                              locale,
-                              currency,
-                            )}
-                          </td>
-                          <td className="px-3 py-3">
-                            {formatCompoundCurrency(
-                              record.interest,
-                              locale,
-                              currency,
-                            )}
-                          </td>
-                          <td className="px-3 py-3">
-                            {formatCompoundCurrency(
-                              record.cumulativePrincipal,
-                              locale,
-                              currency,
-                            )}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </>
-            ) : (
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                {copy.emptyDetails}
-              </p>
-            )}
-          </details>
 
           {result ? (
             <>

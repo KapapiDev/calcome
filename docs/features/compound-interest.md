@@ -355,6 +355,10 @@ Analysis completed on 2026-07-13. The review focused on interaction, usability, 
 6. The growth multiplier remains, labeled as an estimated asset multiple relative to contributed principal and never as a return rate.
 7. The approved route is `/finance/compound-interest`.
 8. Inflation and tax are optional advanced settings with no hidden presets.
+9. A `기간 | 횟수` (Period | Rounds) switch sits beside the input heading. Period mode is the default and is unchanged in behavior.
+10. Rounds mode takes a principal (₩1-₩100,000,000,000, whole won), a return per round (0%-100%), and a round count (1-1,000 whole rounds), and computes `final = principal × (1 + rate)^rounds` with no contributions, tax, or inflation. It shows the final amount, total gain, principal multiple, and a round-by-round table.
+11. Both modes stay mounted so switching keeps each mode's inputs. Display currency is shared and is chosen in Period mode.
+12. In both modes the chart (Period only) and the yearly or per-round table appear directly under the primary result numbers, before the shared reading guide and result actions.
 
 ## Implementation Plan
 

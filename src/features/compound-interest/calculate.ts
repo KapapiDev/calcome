@@ -107,3 +107,47 @@ export function calculateCompoundInterest(
     inflationEnabled: input.inflationRate !== null,
   };
 }
+
+export type CompoundByCountRound = {
+  round: number;
+  balance: string;
+  roundGain: string;
+  totalGain: string;
+};
+
+export type CompoundByCountResult = {
+  finalBalance: string;
+  totalGain: string;
+  multiplier: string;
+  rounds: CompoundByCountRound[];
+};
+
+// Fixed rate per round, repeated `count` times: principal × (1 + rate)^count.
+export function calculateCompoundByCount(
+  principal: string,
+  ratePercent: string,
+  count: number,
+): CompoundByCountResult {
+  const start = new Decimal(principal);
+  const growth = new Decimal(ratePercent).div(100).plus(1);
+  const rounds: CompoundByCountRound[] = [];
+  let balance = start;
+
+  for (let round = 1; round <= count; round += 1) {
+    const next = balance.mul(growth);
+    rounds.push({
+      round,
+      balance: next.toString(),
+      roundGain: next.minus(balance).toString(),
+      totalGain: next.minus(start).toString(),
+    });
+    balance = next;
+  }
+
+  return {
+    finalBalance: balance.toString(),
+    totalGain: balance.minus(start).toString(),
+    multiplier: growth.pow(count).toString(),
+    rounds,
+  };
+}

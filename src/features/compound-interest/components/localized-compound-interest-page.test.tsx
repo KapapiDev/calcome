@@ -59,6 +59,22 @@ describe("localized compound interest pages", () => {
     });
   });
 
+  it("switches between period and round-count modes, keeping inputs", async () => {
+    const user = userEvent.setup();
+    render(<LocalizedCompoundInterestPage locale="ko" />);
+    await user.type(screen.getByLabelText("초기 투자금 *"), "500");
+    await user.click(screen.getAllByRole("button", { name: "횟수" })[0]);
+    expect(screen.getByLabelText("초기 투자금 *")).not.toBeVisible();
+    await user.type(screen.getByLabelText("원금 *"), "1000000");
+    await user.type(screen.getByLabelText("회당 수익률 *"), "10");
+    await user.type(screen.getByLabelText("반복 횟수 *"), "3");
+    await user.click(screen.getByRole("button", { name: "계산하기" }));
+    expect(screen.getByRole("table", { name: "회차별 잔액" })).toBeVisible();
+    expect(screen.getAllByText("₩1,331,000").length).toBeGreaterThan(0);
+    await user.click(screen.getAllByRole("button", { name: "기간" })[0]);
+    expect(screen.getByLabelText("초기 투자금 *")).toHaveValue("500");
+  });
+
   it("renders a complete English experience without Korean calculator labels", async () => {
     const user = userEvent.setup();
     const { container } = render(<LocalizedCompoundInterestPage locale="en" />);
