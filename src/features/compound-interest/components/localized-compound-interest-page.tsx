@@ -8,7 +8,7 @@ import {
 } from "@/lib/seo/structured-data";
 
 import { getCompoundDictionary, type CompoundLocale } from "../i18n";
-import { CompoundInterestCalculator } from "./compound-interest-calculator";
+import { CompoundCalculatorModes } from "./compound-calculator-modes";
 
 export function LocalizedCompoundInterestPage({
   locale,
@@ -60,7 +60,7 @@ export function LocalizedCompoundInterestPage({
           </p>
         </header>
         <div className="mt-4">
-          <CompoundInterestCalculator locale={locale} />
+          <CompoundCalculatorModes locale={locale} />
         </div>
         <CalculatorWorkedExample slug="compound-interest" locale={locale} />
 
