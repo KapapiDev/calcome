@@ -30,6 +30,11 @@ SEO-023's release baseline is 2026-10-30: five topics, ten localized guide route
 
 ## Recently completed
 
+- [x] SEO-034 DONE — Owner-requested part-time monthly pay guide from Search Console evidence
+  - Search Console (2026-09-23 to 2026-12-21): "알바 월급 계산기" 56 impressions at position 17.5 with 0 clicks, landing on `/ko/employment/part-time-monthly-pay`, which excludes weekly holiday pay.
+  - Added the bilingual guide `part-time-pay-with-holiday-pay`, its comparison table on the calculator page and links both ways; the canonical sitemap grows from 236 to 238 URLs. Sources: MOEL and NTS pages read for this change. Examples are checked against both calculator engines.
+  - Calculation logic is unchanged. No ranking or traffic gain is claimed. SEO-027 remains the sole OPEN task.
+
 - [x] SEO-033 DONE — Owner-requested operating margin guide from Search Console evidence
   - Search Console (2026-09-22 to 2026-12-21): "영업이익률 계산" 45 impressions at position 11.0 and "영업이익 계산" 26 at 8.4, both with 0 clicks, landing on `/ko/finance/operating-profit`.
   - Added the bilingual guide `operating-margin-calculation`, its comparison table on the calculator page and links both ways; the canonical sitemap grows from 234 to 236 URLs. Sources: SEC, FSC and the official summary of Bank of Korea 2025 statistics, read on 2026-12-23. Examples are checked against the calculator engine.
