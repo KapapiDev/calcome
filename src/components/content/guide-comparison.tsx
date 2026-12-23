@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { guideComparisons } from "@/content/guide-comparisons";
 import {
-  comparisonReviewedOn,
-  guideComparisons,
-} from "@/content/guide-comparisons";
-import type { GuideLocale, GuideSlug } from "@/content/guides";
+  guideCheckedOn,
+  type GuideLocale,
+  type GuideSlug,
+} from "@/content/guides";
 
 export function GuideComparison({
   slug,
@@ -16,6 +17,7 @@ export function GuideComparison({
 }) {
   const copy = guideComparisons[slug][locale];
   const id = "comparison-" + slug;
+  const checkedOn = guideCheckedOn(slug);
   return (
     <section
       id={id}
@@ -74,7 +76,7 @@ export function GuideComparison({
       </p>
       <p className="mt-3 text-xs text-muted-foreground">
         {locale === "ko" ? "비교 예시 검토일: " : "Comparison reviewed: "}
-        <time dateTime={comparisonReviewedOn}>{comparisonReviewedOn}</time>
+        <time dateTime={checkedOn}>{checkedOn}</time>
       </p>
       {linkToGuide && (
         <Link

@@ -6,9 +6,9 @@ import {
   type JsonLdDocument,
 } from "./structured-data";
 import {
+  guideCheckedOn,
   guideContent,
   guidePublishedOn,
-  guideReviewedOn,
   guideSources,
   type GuideLocale,
   type GuideSlug,
@@ -62,7 +62,7 @@ export function createGuideStructuredData(
         author,
         publisher: author,
         datePublished: guidePublishedOn[slug],
-        dateModified: guideReviewedOn,
+        dateModified: guideCheckedOn(slug),
         citation: guideSources[slug].map((source) => source.href),
       },
     ],

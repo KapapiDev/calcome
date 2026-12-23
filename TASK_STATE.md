@@ -1,6 +1,6 @@
 # CalCome Task State
 
-Last Updated: 2026-11-02
+Last Updated: 2026-12-23
 Current Calculator Count: 100
 Target Calculator Count: 100
 Remaining to Target: 0
@@ -29,6 +29,11 @@ SEO-023's release baseline is 2026-10-30: five topics, ten localized guide route
   - This account wait does not block guide or search-performance work.
 
 ## Recently completed
+
+- [x] SEO-033 DONE — Owner-requested operating margin guide from Search Console evidence
+  - Search Console (2026-09-22 to 2026-12-21): "영업이익률 계산" 45 impressions at position 11.0 and "영업이익 계산" 26 at 8.4, both with 0 clicks, landing on `/ko/finance/operating-profit`.
+  - Added the bilingual guide `operating-margin-calculation`, its comparison table on the calculator page and links both ways; the canonical sitemap grows from 234 to 236 URLs. Sources: SEC, FSC and the official summary of Bank of Korea 2025 statistics, read on 2026-12-23. Examples are checked against the calculator engine.
+  - Guides published after the last fleet review now show their own check date; older guides keep 2026-11-02. No ranking or traffic gain is claimed. SEO-027 remains the sole OPEN task.
 
 - [x] SEO-032 DONE — Owner-requested source verification and improvements without external expert review
   - Added truthful bilingual CalCome operator/content responsibility and email contact. Scoped source applicability across all 100 calculator identities and published 12 reproducible reference checks without claiming professional certification.

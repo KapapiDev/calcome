@@ -3,9 +3,15 @@ import {
   costGuideSources,
   costGuideContent,
 } from "./cost-comparison-guides";
+import {
+  businessGuideSlugs,
+  businessGuideSources,
+  businessGuideContent,
+} from "./business-guides";
 export type GuideLocale = "ko" | "en";
 
 export const guideSlugs = [
+  ...businessGuideSlugs,
   ...costGuideSlugs,
   "cagr-vs-average-return",
   "annualize-growth-correctly",
@@ -20,6 +26,7 @@ export type GuideSlug = (typeof guideSlugs)[number];
 export const guideReviewedOn = "2026-11-02";
 
 export const guidePublishedOn: Record<GuideSlug, string> = {
+  "operating-margin-calculation": "2026-12-23",
   "loan-term-total-interest": "2026-11-02",
   "refinancing-break-even": "2026-11-02",
   "investment-fees-compound": "2026-11-02",
@@ -31,6 +38,12 @@ export const guidePublishedOn: Record<GuideSlug, string> = {
   "net-salary-vs-withholding": "2026-11-02",
 };
 
+// A guide published after the last fleet-wide review was checked on publication.
+export function guideCheckedOn(slug: GuideSlug): string {
+  const published = guidePublishedOn[slug];
+  return published > guideReviewedOn ? published : guideReviewedOn;
+}
+
 const returnSource = {
   label: "FINRA — Returns, Explained",
   href: "https://syndication.finra.org/content/how-are-your-investments-doing-returns-explained",
@@ -40,6 +53,7 @@ export const guideSources: Record<
   GuideSlug,
   readonly { label: string; href: string }[]
 > = {
+  ...businessGuideSources,
   ...costGuideSources,
   "net-salary-vs-withholding": [
     {
@@ -87,6 +101,7 @@ type GuideCopy = {
 };
 
 export const guideContent: Record<GuideSlug, Record<GuideLocale, GuideCopy>> = {
+  ...businessGuideContent,
   ...costGuideContent,
   "net-salary-vs-withholding": {
     ko: {

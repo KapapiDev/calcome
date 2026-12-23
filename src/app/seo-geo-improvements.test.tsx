@@ -12,7 +12,13 @@ import { EditorialPolicyPage } from "@/components/content/editorial-policy-page"
 import { EditorialLinks } from "@/components/content/editorial-links";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { localizedDestination } from "@/components/layout/language-routing";
-import { guideContent, guideSlugs, guideSources } from "@/content/guides";
+import {
+  guideCheckedOn,
+  guideContent,
+  guidePublishedOn,
+  guideSlugs,
+  guideSources,
+} from "@/content/guides";
 import { guideComparisons } from "@/content/guide-comparisons";
 import { calculateCagr } from "@/features/cagr/calculate";
 import { calculateBondPrice } from "@/features/bond-price/calculate";
@@ -166,15 +172,8 @@ describe("SEO/GEO clarity and editorial provenance", () => {
       );
       expect(article).toMatchObject({
         headline: guideContent[slug][locale].title,
-        datePublished: [
-          "net-salary-vs-withholding",
-          "loan-term-total-interest",
-          "refinancing-break-even",
-          "investment-fees-compound",
-        ].includes(slug)
-          ? "2026-11-02"
-          : "2026-10-30",
-        dateModified: "2026-11-02",
+        datePublished: guidePublishedOn[slug],
+        dateModified: guideCheckedOn(slug),
         author: { "@type": "Organization", name: "CalCome" },
       });
       expect(
