@@ -4,7 +4,7 @@ export const businessGuideSlugs = ["operating-margin-calculation"] as const;
 export const businessGuideSources = {
   "operating-margin-calculation": [
     {
-      label: "SEC — Beginners' Guide to Financial Statements (2014)",
+      label: "SEC — Beginners' Guide to Financial Statements",
       href: "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
     },
     {
