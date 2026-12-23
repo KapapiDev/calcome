@@ -8,7 +8,7 @@ import {
   guideContent,
   guideSlugs,
   guideSources,
-  guideReviewedOn,
+  guideCheckedOn,
 } from "@/content/guides";
 import { calculateBondYield } from "@/features/bond-yield-to-maturity/calculate";
 import { calculateCagr } from "@/features/cagr/calculate";
@@ -101,7 +101,7 @@ describe("published guide journeys", () => {
       }
       expect(container.querySelector("time")).toHaveAttribute(
         "dateTime",
-        guideReviewedOn,
+        guideCheckedOn(slug),
       );
       expect(
         screen.getByRole("link", {

@@ -1,7 +1,7 @@
 import type { GuideLocale, GuideSlug } from "./guides";
 import { costGuideComparisons } from "./cost-comparison-guides";
+import { businessGuideComparisons } from "./business-guides";
 
-export const comparisonReviewedOn = "2026-11-02";
 type ComparisonCopy = {
   question: string;
   assumption: string;
@@ -14,6 +14,7 @@ export const guideComparisons: Record<
   GuideSlug,
   Record<GuideLocale, ComparisonCopy>
 > = {
+  ...businessGuideComparisons,
   ...costGuideComparisons,
   "net-salary-vs-withholding": {
     ko: {

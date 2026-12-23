@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CalculatorContentGuide } from "@/components/calculators/calculator-content-guide";
+import { GuideComparison } from "@/components/content/guide-comparison";
 import {
   JsonLdScript,
   createPageStructuredData,
@@ -64,6 +65,11 @@ export function LocalizedOperatingProfitPage({
               href: "https://www.sec.gov/investor/pubs/begfinstmtguide.htm",
             },
           ]}
+        />
+        <GuideComparison
+          slug="operating-margin-calculation"
+          locale={locale}
+          linkToGuide
         />
         <section className="mt-6 rounded-xl border bg-card p-5">
           <h2 className="text-xl font-semibold">

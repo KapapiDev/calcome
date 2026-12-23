@@ -5,8 +5,8 @@ import { notFound } from "next/navigation";
 import { InfoPage } from "@/components/layout/info-page";
 import {
   getGuide,
+  guideCheckedOn,
   guidePublishedOn,
-  guideReviewedOn,
   guideSlugs,
   guideSources,
   type GuideSlug,
@@ -49,7 +49,7 @@ export async function generateMetadata({
       ...socialLocale(locale),
       type: "article",
       publishedTime: guidePublishedOn[slug as GuideSlug],
-      modifiedTime: guideReviewedOn,
+      modifiedTime: guideCheckedOn(slug as GuideSlug),
       authors: [absoluteUrl(locale === "ko" ? "/about" : "/en/about")],
     },
     alternates: {
@@ -68,6 +68,7 @@ export default async function GuidePage({
   if (locale !== "ko" && locale !== "en") notFound();
   const guide = getGuide(locale, slug);
   if (!guide) notFound();
+  const checkedOn = guideCheckedOn(slug as GuideSlug);
 
   return (
     <InfoPage
@@ -88,7 +89,7 @@ export default async function GuidePage({
         {locale === "ko"
           ? " · 내용 및 출처 확인: "
           : " · Content and sources checked: "}
-        <time dateTime={guideReviewedOn}>{guideReviewedOn}</time>
+        <time dateTime={checkedOn}>{checkedOn}</time>
       </p>
       <EditorialLinks locale={locale} />
       <GuideComparison slug={slug as GuideSlug} locale={locale} />
