@@ -1,5 +1,6 @@
 import type { GuideLocale, GuideSlug } from "./guides";
 import { costGuideComparisons } from "./cost-comparison-guides";
+import { housingGuideComparisons } from "./housing-guides";
 import { businessGuideComparisons } from "./business-guides";
 
 type ComparisonCopy = {
@@ -16,6 +17,7 @@ export const guideComparisons: Record<
 > = {
   ...businessGuideComparisons,
   ...costGuideComparisons,
+  ...housingGuideComparisons,
   "net-salary-vs-withholding": {
     ko: {
       question: "같은 월급을 넣었는데 소득세가 왜 다른가요?",
