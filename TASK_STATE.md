@@ -33,7 +33,12 @@ SEO-023's release baseline is 2026-10-30: five topics, ten localized guide route
 - [x] SEO-035 DONE — Owner-requested rent conversion cap guide from Search Console evidence
   - Search Console (2026-09-23 to 2026-12-22): "전월세 전환율" 13 impressions at position 16.5, "전월세 전환 계산기" 8 at 17.1 and "전월세 전환율 계산기" 6 at 20.5, all with 0 clicks, landing on `/ko/finance/rent-conversion-rate`, which does not cover the statutory cap.
   - Added the bilingual guide `rent-conversion-rate-cap`, its comparison table on the calculator page and links both ways; it adds two canonical sitemap URLs. Sources: the current Act and Decree, Bank of Korea, MOLIT/MOJ and Korea Real Estate Board pages read on 2026-12-24. Examples are checked against both calculator engines.
-  - The 5.25% cap follows the base rate and needs a manual update when it changes. SEO-034 is used by the open draft PR 440. Calculation logic is unchanged; no ranking or traffic gain is claimed. SEO-027 remains the sole OPEN task.
+  - The 5.25% cap follows the base rate and needs a manual update when it changes. Calculation logic is unchanged; no ranking or traffic gain is claimed. SEO-027 remains the sole OPEN task.
+
+- [x] SEO-034 DONE — Owner-requested part-time monthly pay guide from Search Console evidence
+  - Search Console (2026-09-23 to 2026-12-21): "알바 월급 계산기" 56 impressions at position 17.5 with 0 clicks, landing on `/ko/employment/part-time-monthly-pay`, which excludes weekly holiday pay.
+  - Added the bilingual guide `part-time-pay-with-holiday-pay`, its comparison table on the calculator page and links both ways; the canonical sitemap grows from 236 to 238 URLs. Sources: MOEL and NTS pages read for this change. Examples are checked against both calculator engines.
+  - Calculation logic is unchanged. No ranking or traffic gain is claimed. SEO-027 remains the sole OPEN task.
 
 - [x] SEO-033 DONE — Owner-requested operating margin guide from Search Console evidence
   - Search Console (2026-09-22 to 2026-12-21): "영업이익률 계산" 45 impressions at position 11.0 and "영업이익 계산" 26 at 8.4, both with 0 clicks, landing on `/ko/finance/operating-profit`.
