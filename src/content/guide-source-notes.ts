@@ -1,9 +1,11 @@
 import type { GuideLocale } from "./guides";
 import { costGuideSourceNotes } from "./cost-comparison-guides";
 import { businessGuideSourceNotes } from "./business-guides";
+import { workGuideSourceNotes } from "./work-guides";
 
 // Describe the claim supported by each source; none endorses CalCome's outputs.
 export const guideSourceNotes: Record<string, Record<GuideLocale, string>> = {
+  ...workGuideSourceNotes,
   ...businessGuideSourceNotes,
   ...costGuideSourceNotes,
   "https://g.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875&mi=6596": {

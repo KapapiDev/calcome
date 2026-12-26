@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CalculatorContentGuide } from "@/components/calculators/calculator-content-guide";
+import { GuideComparison } from "@/components/content/guide-comparison";
 import {
   JsonLdScript,
   createPageStructuredData,
@@ -67,6 +68,11 @@ export function LocalizedPartTimeMonthlyPayPage({
               href: "https://aa.usno.navy.mil/faq/leap_years",
             },
           ]}
+        />
+        <GuideComparison
+          slug="part-time-pay-with-holiday-pay"
+          locale={locale}
+          linkToGuide
         />
         <section className="mt-6 rounded-xl border bg-card p-5">
           <h2 className="text-xl font-semibold">

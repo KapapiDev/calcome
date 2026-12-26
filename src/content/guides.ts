@@ -8,9 +8,15 @@ import {
   businessGuideSources,
   businessGuideContent,
 } from "./business-guides";
+import {
+  workGuideSlugs,
+  workGuideSources,
+  workGuideContent,
+} from "./work-guides";
 export type GuideLocale = "ko" | "en";
 
 export const guideSlugs = [
+  ...workGuideSlugs,
   ...businessGuideSlugs,
   ...costGuideSlugs,
   "cagr-vs-average-return",
@@ -26,6 +32,7 @@ export type GuideSlug = (typeof guideSlugs)[number];
 export const guideReviewedOn = "2026-11-02";
 
 export const guidePublishedOn: Record<GuideSlug, string> = {
+  "part-time-pay-with-holiday-pay": "2026-12-23",
   "operating-margin-calculation": "2026-12-23",
   "loan-term-total-interest": "2026-11-02",
   "refinancing-break-even": "2026-11-02",
@@ -53,6 +60,7 @@ export const guideSources: Record<
   GuideSlug,
   readonly { label: string; href: string }[]
 > = {
+  ...workGuideSources,
   ...businessGuideSources,
   ...costGuideSources,
   "net-salary-vs-withholding": [
@@ -101,6 +109,7 @@ type GuideCopy = {
 };
 
 export const guideContent: Record<GuideSlug, Record<GuideLocale, GuideCopy>> = {
+  ...workGuideContent,
   ...businessGuideContent,
   ...costGuideContent,
   "net-salary-vs-withholding": {
