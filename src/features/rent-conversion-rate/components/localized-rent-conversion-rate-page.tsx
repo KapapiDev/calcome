@@ -1,4 +1,5 @@
 import { CalculatorWorkedExample } from "@/components/calculators/calculator-worked-example";
+import { GuideComparison } from "@/components/content/guide-comparison";
 import Link from "next/link";
 import {
   JsonLdScript,
@@ -57,6 +58,11 @@ export function LocalizedRentConversionRatePage({
           <RentConversionRateCalculator locale={locale} />
         </div>
         <CalculatorWorkedExample slug="rent-conversion-rate" locale={locale} />
+        <GuideComparison
+          slug="rent-conversion-rate-cap"
+          locale={locale}
+          linkToGuide
+        />
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           <Info title={copy.explanationTitle} items={copy.explanation} />
           <Info title={copy.cautionsTitle} items={copy.cautions} />
