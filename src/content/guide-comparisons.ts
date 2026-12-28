@@ -1,6 +1,7 @@
 import type { GuideLocale, GuideSlug } from "./guides";
 import { costGuideComparisons } from "./cost-comparison-guides";
 import { housingGuideComparisons } from "./housing-guides";
+import { dividendGuideComparisons } from "./dividend-guides";
 import { businessGuideComparisons } from "./business-guides";
 import { workGuideComparisons } from "./work-guides";
 
@@ -20,6 +21,7 @@ export const guideComparisons: Record<
   ...businessGuideComparisons,
   ...costGuideComparisons,
   ...housingGuideComparisons,
+  ...dividendGuideComparisons,
   "net-salary-vs-withholding": {
     ko: {
       question: "같은 월급을 넣었는데 소득세가 왜 다른가요?",

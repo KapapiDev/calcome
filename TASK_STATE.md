@@ -1,6 +1,6 @@
 # CalCome Task State
 
-Last Updated: 2026-12-24
+Last Updated: 2026-12-28
 Current Calculator Count: 100
 Target Calculator Count: 100
 Remaining to Target: 0
@@ -29,6 +29,11 @@ SEO-023's release baseline is 2026-10-30: five topics, ten localized guide route
   - This account wait does not block guide or search-performance work.
 
 ## Recently completed
+
+- [x] SEO-036 DONE — Owner-requested after-tax dividend guide from Search Console evidence
+  - Search Console (2026-09-28 to 2026-12-26): "배당금 계산" 11 impressions at position 12.5 and "배당금 계산기" 16 at 37.9, both with 0 clicks, landing on `/ko/finance/dividend`, which does not cover the target investment, tax threshold or record date.
+  - Added the bilingual guide `after-tax-dividend`, its comparison table on the calculator page and links both ways; it adds two canonical sitemap URLs. Sources: NTS, IRS, Korea Exchange and FSC pages read on 2026-12-28. Examples are checked against the dividend and dividend-yield engines.
+  - Calculation logic is unchanged; no ranking or traffic gain is claimed. SEO-027 remains the sole OPEN task.
 
 - [x] SEO-035 DONE — Owner-requested rent conversion cap guide from Search Console evidence
   - Search Console (2026-09-23 to 2026-12-22): "전월세 전환율" 13 impressions at position 16.5, "전월세 전환 계산기" 8 at 17.1 and "전월세 전환율 계산기" 6 at 20.5, all with 0 clicks, landing on `/ko/finance/rent-conversion-rate`, which does not cover the statutory cap.
