@@ -9,6 +9,11 @@ import {
   housingGuideContent,
 } from "./housing-guides";
 import {
+  dividendGuideSlugs,
+  dividendGuideSources,
+  dividendGuideContent,
+} from "./dividend-guides";
+import {
   businessGuideSlugs,
   businessGuideSources,
   businessGuideContent,
@@ -25,6 +30,7 @@ export const guideSlugs = [
   ...businessGuideSlugs,
   ...costGuideSlugs,
   ...housingGuideSlugs,
+  ...dividendGuideSlugs,
   "cagr-vs-average-return",
   "annualize-growth-correctly",
   "ytm-vs-current-yield",
@@ -50,6 +56,7 @@ export const guidePublishedOn: Record<GuideSlug, string> = {
   "currency-conversion-rate-check": "2026-10-30",
   "net-salary-vs-withholding": "2026-11-02",
   "rent-conversion-rate-cap": "2026-12-24",
+  "after-tax-dividend": "2026-12-28",
 };
 
 // A guide published after the last fleet-wide review was checked on publication.
@@ -71,6 +78,7 @@ export const guideSources: Record<
   ...businessGuideSources,
   ...costGuideSources,
   ...housingGuideSources,
+  ...dividendGuideSources,
   "net-salary-vs-withholding": [
     {
       label: "NTS — Monthly earned-income withholding and tax-table example",
@@ -121,6 +129,7 @@ export const guideContent: Record<GuideSlug, Record<GuideLocale, GuideCopy>> = {
   ...businessGuideContent,
   ...costGuideContent,
   ...housingGuideContent,
+  ...dividendGuideContent,
   "net-salary-vs-withholding": {
     ko: {
       title: "실수령액 추정과 근로소득 간이세액표는 왜 다를까?",

@@ -1,4 +1,5 @@
 import { CalculatorWorkedExample } from "@/components/calculators/calculator-worked-example";
+import { GuideComparison } from "@/components/content/guide-comparison";
 import Link from "next/link";
 import {
   JsonLdScript,
@@ -50,6 +51,11 @@ export function LocalizedDividendPage({ locale }: { locale: DividendLocale }) {
           <DividendCalculator locale={locale} />
         </div>
         <CalculatorWorkedExample slug="dividend" locale={locale} />
+        <GuideComparison
+          slug="after-tax-dividend"
+          locale={locale}
+          linkToGuide
+        />
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           <Info title={copy.explanationTitle} items={copy.explanation} />
           <Info title={copy.cautionsTitle} items={copy.cautions} />
