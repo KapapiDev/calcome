@@ -1,5 +1,15 @@
 // Original, hypothetical schedules priced at a published minimum wage. Not legal advice.
-export const workGuideSlugs = ["part-time-pay-with-holiday-pay"] as const;
+export const workGuideSlugs = [
+  "part-time-pay-with-holiday-pay",
+  "minimum-wage-salary-check",
+] as const;
+
+const rateHref = "https://www.minimumwage.go.kr/minWage/policy/decisionMain.do";
+const simulatorHref = "https://www.moel.go.kr/miniWageMain.do";
+const wageActHref =
+  "https://www.law.go.kr/LSW/lsInfoP.do?lsId=000129&ancYnChk=0";
+const wageDecreeHref =
+  "https://www.law.go.kr/LSW/lsInfoP.do?lsId=005247&ancYnChk=0";
 
 export const workGuideSources = {
   "part-time-pay-with-holiday-pay": [
@@ -26,6 +36,25 @@ export const workGuideSources = {
       href: "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=40349&cntntsId=238925",
     },
   ],
+  "minimum-wage-salary-check": [
+    {
+      label: "Minimum Wage Commission Korea — Minimum wage by year (Korean)",
+      href: rateHref,
+    },
+    {
+      label: "MOEL Korea — Minimum wage simulator and input notes (Korean)",
+      href: simulatorHref,
+    },
+    {
+      label: "Korea Law Information Center — Minimum Wage Act (Korean)",
+      href: wageActHref,
+    },
+    {
+      label:
+        "Korea Law Information Center — Enforcement Decree of the Minimum Wage Act (Korean)",
+      href: wageDecreeHref,
+    },
+  ],
 };
 
 const sources = workGuideSources["part-time-pay-with-holiday-pay"];
@@ -50,6 +79,22 @@ export const workGuideSourceNotes = {
   [sources[4].href]: {
     ko: "국세청 안내입니다. 부가가치세가 면제되는 인적용역 등의 사업소득에 지방소득세를 포함해 3.3%를 원천징수한다는 내용을 확인했습니다. 근로소득 세율이나 아르바이트 전용 세율이 아닙니다.",
     en: "National Tax Service guidance. It supports 3.3% withholding, including local income tax, on business income such as VAT-exempt personal services. It is not a rate for wages or for part-time jobs as such.",
+  },
+  [rateHref]: {
+    ko: "최저임금위원회의 연도별 결정현황입니다. 2027년 시급 10,700원과 월 2,236,300원, 2026년 시급 10,320원과 월 2,156,880원, 각각의 적용 기간을 확인했습니다. 월급 구성 예시는 CalCome이 만든 가상 숫자입니다.",
+    en: "The commission's table of yearly decisions. It supports KRW 10,700 an hour and KRW 2,236,300 a month for 2027, KRW 10,320 and KRW 2,156,880 for 2026, and the dates each applies. The salary examples are CalCome's own hypotheticals.",
+  },
+  [simulatorHref]: {
+    ko: "고용노동부 모의계산기의 입력 안내입니다. 2024년부터 매월 주는 상여금과 현금 복리후생비가 전부 들어간다는 점, 빼야 하는 수당과 현물, 수습 90% 조건을 확인했습니다. 고용노동부도 임금체계에 따라 결과가 정확하지 않을 수 있다고 안내합니다.",
+    en: "Input notes in the labor ministry's simulator. They support counting monthly bonuses and cash benefits in full since 2024, the items to leave out, and the 90% probation conditions. The ministry says results may be inaccurate for complex pay systems.",
+  },
+  [wageActHref]: {
+    ko: "2026년 12월 8일 시행 법률입니다. 수습 감액 조건(제5조), 매월 지급 요건과 최저임금에 못 미치는 계약의 무효(제6조), 상여금 지급 주기를 바꿀 때의 의견 청취(제6조의2)를 확인했습니다. 제6조 본문의 25%와 7%는 2024년부터 적용되지 않는 비율이라 모의계산기 안내를 따랐습니다.",
+    en: "The Act as in force from December 8, 2026. It supports the probation conditions (Article 5), the monthly payment test and void contract terms (Article 6), and hearing employees before changing bonus timing (Article 6-2). The 25% and 7% exclusions still printed in Article 6 no longer apply from 2024, so this guide follows the simulator notes.",
+  },
+  [wageDecreeHref]: {
+    ko: "2026년 12월 8일 시행 시행령입니다. 수습 근로자의 10% 감액(제3조)과 월급을 시급으로 바꿀 때 주휴시간을 더해 나누는 방식(제5조)을 확인했습니다.",
+    en: "The Decree as in force from December 8, 2026. It supports the 10% probation reduction (Article 3) and dividing monthly pay by hours that include the paid weekly holiday (Article 5).",
   },
 };
 
@@ -142,6 +187,110 @@ export const workGuideContent = {
       ],
     },
   },
+  "minimum-wage-salary-check": {
+    ko: {
+      title: "내 월급, 최저임금보다 적을까? 2027년 기준 확인법",
+      description:
+        "2027년 최저임금은 시급 10,700원, 주 40시간 월급 2,236,300원입니다. 식대·상여금·연장수당 중 무엇을 넣고 빼는지, 수습과 단시간 근무는 어떻게 비교하는지 예시로 확인하세요.",
+      calculatorHref: "/ko/employment/minimum-wage",
+      calculatorLabel: "최저임금 계산기 열기",
+      relatedCalculators: [
+        {
+          href: "/ko/employment/hourly-wage",
+          label: "월급을 시급으로 환산하기",
+        },
+        {
+          href: "/ko/employment/weekly-holiday-pay",
+          label: "주휴수당 계산기 열기",
+        },
+      ],
+      sections: [
+        [
+          "2027년 월급 기준은 2,236,300원입니다",
+          "2027년 1월 1일부터 12월 31일까지 최저임금은 시급 10,700원입니다. 주 40시간 일하고 주휴일 8시간을 유급으로 받으면 한 달을 209시간으로 보므로 월급 기준은 10,700원 × 209시간 = 2,236,300원입니다. 세금과 4대보험료를 떼기 전 금액과 비교하세요. 2026년 기준인 2,156,880원을 그대로 받고 있다면 1월 근무분부터 월 79,420원이 모자랍니다.",
+        ],
+        [
+          "급여명세서에서 넣을 것과 뺄 것",
+          "총액이 기준을 넘는다고 끝이 아닙니다. 기본급, 매달 나오는 상여금과 수당, 매달 현금으로 주는 식대·교통비는 넣습니다. 상여금과 현금 복리후생비는 2024년부터 전액 들어갑니다. 연장·휴일근로 임금과 야간 가산수당, 연차 미사용수당, 식사처럼 현물로 주는 것은 뺍니다. 출장비처럼 쓴 돈을 돌려받는 실비도 임금이 아니라서 뺍니다.",
+        ],
+        [
+          "내 시급으로 바꾸는 계산식",
+          "비교 시급 = 넣을 항목의 합계 ÷ 209입니다. 기본급 210만원에 현금 식대 20만원이면 230만원 ÷ 209 = 약 11,005원으로 10,700원을 넘습니다. 엑셀에서는 A2에 기본급, B2에 매달 받는 수당과 현금 식대를 넣고 =(A2+B2)/209를 입력하세요. 209로 나누는 방식은 주 40시간에 주휴 8시간인 경우에만 맞습니다. 회사가 주휴일 말고 토요일도 유급으로 정했다면 토요일 몫의 임금은 빼고 209로 나눕니다.",
+        ],
+        [
+          "총액 230만원인데 최저임금에 못 미치는 경우",
+          "기본급 210만원에 고정 연장수당 20만원을 받는다면 비교할 금액은 210만원뿐입니다. 시급으로는 약 10,048원이고 월 136,300원이 모자랍니다. 연장수당은 정해진 근무시간을 넘겨 일한 대가라서 기본 근무의 최저임금을 채우는 데 쓸 수 없습니다. 명세서에 ‘고정OT’나 ‘연장수당’이 있다면 그 금액부터 빼고 계산하세요.",
+        ],
+        [
+          "상여금은 매달 받느냐가 중요합니다",
+          "최저임금에는 매월 1회 이상 정기적으로 주는 임금이 들어갑니다. 연 240만원 상여금을 매달 20만원씩 받으면 기본급 210만원과 합쳐 230만원으로 비교합니다. 같은 돈을 분기마다 60만원씩 받으면 상여금은 빠지고 210만원만 남습니다. 회사가 총액은 그대로 두고 상여금을 매달 나눠 주는 방식으로 취업규칙을 바꾸려면 과반수 노동조합의 의견을, 그런 노조가 없으면 직원 과반수의 의견을 들어야 합니다.",
+        ],
+        [
+          "수습 기간에는 90%만 줘도 되나요?",
+          "조건이 모두 맞을 때만 됩니다. 1년 이상으로 기간을 정한 근로계약이고, 수습을 시작한 지 3개월 이내이며, 정부가 고시한 단순노무 직종이 아니어야 합니다. 이때 2027년 기준은 시급 9,630원, 209시간이면 2,012,670원입니다. 계약 기간이 6개월이라면 수습이라고 적혀 있어도 10,700원을 적용합니다.",
+        ],
+        [
+          "주 40시간보다 짧게 일한다면",
+          "월급제로 주 20시간 일하고 주휴 4시간을 받으면 한 달 기준시간은 24시간 × 365 ÷ 7 ÷ 12 = 약 104.3시간입니다. 2027년 월급 기준은 약 1,115,857원이 됩니다. 주 15시간 미만으로 일해 주휴일이 없다면 실제 약속한 근무시간만으로 계산합니다. 최저임금 계산기는 이 글을 확인한 12월 31일 현재 2026년 시급 10,320원을 씁니다. 2027년 금액이 필요하면 계산기에 나온 ‘총 주 유급시간’에 10,700원과 365 ÷ 7 ÷ 12를 곱하세요.",
+        ],
+        [
+          "기준보다 적다면 이렇게 하세요",
+          "근로계약서와 급여명세서, 출퇴근 기록을 먼저 모으세요. 고용노동부 최저임금 모의계산기에 항목별로 넣어 다시 확인한 뒤 회사에 계산 근거를 물어보면 됩니다. 계약서에 더 낮은 금액으로 합의했더라도 그 부분은 무효이고 최저임금을 주기로 한 것으로 봅니다. 다만 개인 사정으로 결근한 시간까지 임금을 주라는 뜻은 아닙니다. 판단이 어렵거나 회사가 바로잡지 않으면 고용노동부 상담전화 1350이나 관할 지방고용노동관서에 문의하세요.",
+        ],
+      ],
+    },
+    en: {
+      title: "Is Your Korean Salary Below the 2027 Minimum Wage?",
+      description:
+        "South Korea's 2027 minimum wage is KRW 10,700 an hour, or KRW 2,236,300 a month for a 40-hour week. See which allowances count, which do not, and how to check your own payslip.",
+      calculatorHref: "/en/employment/minimum-wage",
+      calculatorLabel: "Open the Minimum Wage Calculator",
+      relatedCalculators: [
+        {
+          href: "/en/employment/hourly-wage",
+          label: "Convert a monthly salary to an hourly wage",
+        },
+        {
+          href: "/en/employment/weekly-holiday-pay",
+          label: "Open the Weekly Holiday Pay Calculator",
+        },
+      ],
+      sections: [
+        [
+          "The 2027 monthly line is KRW 2,236,300",
+          "From January 1 to December 31, 2027, South Korea's minimum wage is KRW 10,700 an hour. A 40-hour week with an eight-hour paid weekly holiday counts as 209 hours a month, so the monthly figure is KRW 10,700 × 209 = KRW 2,236,300. Compare it with pay before tax and insurance. Someone still paid the 2026 minimum of KRW 2,156,880 falls KRW 79,420 a month short for work from January.",
+        ],
+        [
+          "What to count on your payslip",
+          "A total above the line does not settle the question. Count base pay, bonuses and allowances paid every month, and monthly cash for meals or transport. Bonuses and cash benefits have counted in full since 2024. Leave out pay for overtime and holiday work, night premiums, payouts for unused annual leave, and benefits in kind such as meals. Reimbursed costs such as travel expenses are not wages, so leave them out too.",
+        ],
+        [
+          "Turn your salary into an hourly figure",
+          "Hourly figure = items that count ÷ 209. Base pay of KRW 2.1 million plus a KRW 200,000 cash meal allowance gives KRW 2.3 million ÷ 209, about KRW 11,005, which is above KRW 10,700. In a spreadsheet, put base pay in A2 and monthly allowances in B2, then enter =(A2+B2)/209. Dividing by 209 only fits a 40-hour week with eight paid holiday hours. If your company also treats Saturday as a paid day off, leave out the Saturday pay and still divide by 209.",
+        ],
+        [
+          "How a KRW 2.3 million salary can fall short",
+          "With base pay of KRW 2.1 million and fixed overtime pay of KRW 200,000, only the KRW 2.1 million counts. That is about KRW 10,048 an hour, or KRW 136,300 a month short. Overtime pay is for work beyond the agreed hours, so it cannot fill a gap in pay for regular hours. If your payslip shows 고정OT (fixed overtime) or 연장수당 (overtime pay), subtract it first.",
+        ],
+        [
+          "Bonuses count only if paid every month",
+          "The test covers wages paid regularly at least once a month. A yearly bonus of KRW 2.4 million paid as KRW 200,000 a month joins KRW 2.1 million of base pay for a total of KRW 2.3 million. Paid as KRW 600,000 each quarter, it drops out and only KRW 2.1 million remains. An employer that changes its work rules to spread the same bonus over each month must first hear the opinion of the majority union or, without one, of a majority of employees.",
+        ],
+        [
+          "Can an employer pay 90% during probation?",
+          "Only when every condition is met: a contract with a fixed term of at least one year, no more than three months since probation began, and a job outside the simple-labor occupations listed by the government. The 2027 line is then KRW 9,630 an hour, or KRW 2,012,670 on 209 hours. With a six-month contract, KRW 10,700 applies even if the contract mentions probation.",
+        ],
+        [
+          "If you work fewer than 40 hours",
+          "For a monthly salary covering 20 hours a week plus four paid holiday hours, the monthly basis is 24 × 365 ÷ 7 ÷ 12, about 104.3 hours. The 2027 line is about KRW 1,115,857. Below 15 hours a week, with no paid weekly holiday, use only the agreed working hours. As of December 31, when this guide was checked, the Minimum Wage Calculator uses the 2026 rate of KRW 10,320. For a 2027 amount, multiply its total weekly paid hours by KRW 10,700 and 365 ÷ 7 ÷ 12.",
+        ],
+        [
+          "What to do if you are below the line",
+          "Gather your contract, payslips and attendance records. Enter each item in the labor ministry's minimum wage simulator (in Korean), then ask your employer how the pay was calculated. A contract term below the minimum is void and is treated as an agreement to pay the minimum. This does not require pay for hours you missed for personal reasons. If the answer is unclear or nothing changes, call the ministry on 1350 or contact the local labor office.",
+        ],
+      ],
+    },
+  },
 } as const;
 
 export const workGuideComparisons = {
@@ -188,6 +337,59 @@ export const workGuideComparisons = {
       ],
       takeaway:
         "From 15 hours a week, holiday pay raises the monthly average by 20%. The 15-hour line is tested on contracted hours averaged over four weeks, not on hours actually worked.",
+    },
+  },
+  "minimum-wage-salary-check": {
+    ko: {
+      question: "월급 총액이 230만원으로 같아도 결과가 다를까요?",
+      assumption:
+        "주 40시간, 주휴 8시간, 월 209시간으로 일하는 가상의 직장인 세 명입니다. 2027년 최저시급 10,700원과 비교했고 세금과 보험료를 빼기 전 금액입니다. 시급은 원 단위에서 반올림했습니다.",
+      columns: ["월급 구성", "비교에 넣는 금액", "시급 환산과 결과"],
+      rows: [
+        [
+          "기본급 210만원 + 현금 식대 20만원",
+          "2,300,000원",
+          "약 11,005원, 기준 이상",
+        ],
+        [
+          "기본급 215만원 + 15만원어치 식사(현물)",
+          "2,150,000원",
+          "약 10,287원, 월 86,300원 부족",
+        ],
+        [
+          "기본급 210만원 + 고정 연장수당 20만원",
+          "2,100,000원",
+          "약 10,048원, 월 136,300원 부족",
+        ],
+      ],
+      takeaway:
+        "총액이 아니라 구성을 봐야 합니다. 연장수당과 현물로 받는 식사를 뺀 금액이 2,236,300원보다 적으면 최저임금에 못 미칩니다.",
+    },
+    en: {
+      question:
+        "Can the same KRW 2.3 million salary pass or fail the minimum wage?",
+      assumption:
+        "Three hypothetical employees in South Korea working 40 hours a week with eight paid holiday hours, or 209 hours a month. Pay is compared with the 2027 minimum of KRW 10,700 before tax and insurance. Hourly figures are rounded to the nearest won.",
+      columns: ["Salary mix", "Amount that counts", "Hourly figure and result"],
+      rows: [
+        [
+          "Base KRW 2.1m + cash meal allowance KRW 200,000",
+          "KRW 2,300,000",
+          "About KRW 11,005, meets the minimum",
+        ],
+        [
+          "Base KRW 2.15m + meals in kind worth KRW 150,000",
+          "KRW 2,150,000",
+          "About KRW 10,287, KRW 86,300 a month short",
+        ],
+        [
+          "Base KRW 2.1m + fixed overtime pay KRW 200,000",
+          "KRW 2,100,000",
+          "About KRW 10,048, KRW 136,300 a month short",
+        ],
+      ],
+      takeaway:
+        "Look at the mix, not the total. If pay without overtime and in-kind meals is below KRW 2,236,300, it falls short of the minimum.",
     },
   },
 } as const;

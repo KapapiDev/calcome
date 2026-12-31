@@ -1,4 +1,5 @@
 import { CalculatorContentGuide } from "@/components/calculators/calculator-content-guide";
+import { GuideComparison } from "@/components/content/guide-comparison";
 import Link from "next/link";
 import {
   JsonLdScript,
@@ -72,6 +73,11 @@ export function LocalizedMinimumWagePage({
               href: "https://1350.moel.go.kr/rtmview.do?id=1000278825",
             },
           ]}
+        />
+        <GuideComparison
+          slug="minimum-wage-salary-check"
+          locale={locale}
+          linkToGuide
         />
         <section className="mt-8">
           <h2 className="text-2xl font-semibold">FAQ</h2>

@@ -39,6 +39,7 @@ export const guideReviewedOn = "2026-11-02";
 
 export const guidePublishedOn: Record<GuideSlug, string> = {
   "part-time-pay-with-holiday-pay": "2026-12-23",
+  "minimum-wage-salary-check": "2026-12-31",
   "operating-margin-calculation": "2026-12-23",
   "loan-term-total-interest": "2026-11-02",
   "refinancing-break-even": "2026-11-02",
